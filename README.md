@@ -1,41 +1,61 @@
 # Read With Arti
 
-"Read With Arti" is a mobile application developed using Java and Firebase, aiming to enhance users' speaking and reading skills. The app utilizes Natural Language Processing (NLP) and Artificial Intelligence (AI) algorithms to facilitate its functionalities. Here's a breakdown of its features and technologies:
+## Project Overview
 
-Features:
-1. Speaking and Reading Improvement: The app assists users in improving their speaking and reading abilities through interactive exercises.
+Read With Arti is an Android reading-practice application. It stores stories and user data in Firebase and lets a
+user read a selected story aloud for word-by-word comparison and spoken feedback.
 
-2. Speech Recognition: The application listens to users while they read stories or passages aloud.
+## Features and Flow
 
-3. Speech-To-Text Conversion: It employs Speech-To-Text libraries to convert users' spoken words into textual data.
+- Account registration/login and profile screens.
+- Story browsing/search plus story add, edit, and delete activities, including admin screens.
+- `SpeechToStoryActivity` starts Android speech recognition, compares recognized words with the selected story,
+  records mismatched words, and uses Android Text-to-Speech to speak a selected word.
 
-4. Text Tokenization: The app's algorithms tokenize the speech data, breaking it down into individual words or tokens.
+## Technology Stack
 
-5. Text Comparison: The tokenized data is then compared to the original story to assess users' accuracy and proficiency.
+- Java and Android; compile/target SDK 32, minimum SDK 28.
+- Gradle Wrapper 7.5.
+- Firebase Authentication 21.0.3, Realtime Database 20.0.4, and Storage 20.0.1.
+- Android platform `SpeechRecognizer` and `TextToSpeech`; no separate NLP/AI model dependency is declared.
 
-6. Error Detection: The app identifies incorrectly pronounced or read words, helping users identify areas for improvement.
+## Repository Structure
 
-7. Text-To-Speech Conversion: To provide immediate feedback, the app converts wrongly pronounced words to speech using Text-To-Speech libraries.
+- `app/src/main/java/com/example/readwitharti/`: activities, story/user models, adapters, and speech workflow.
+- `app/src/main/res/`: layouts, text, icons, and app resources.
+- `app/src/test/` and `app/src/androidTest/`: sample test classes.
+- `app/build.gradle`, `gradlew`, and `settings.gradle`: Android build setup.
 
-Technologies Used:
-1. Java: The primary programming language used for building the Android application.
+## Setup and Run
 
-2. Firebase: Firebase is utilized for various purposes, including real-time database management, user authentication, and cloud-based functionalities.
+Open the project in Android Studio with SDK API 32. Configure the Firebase Android app and place the generated
+`google-services.json` in `app/` (not included in this repository). Build and test with:
 
-3. Natural Language Processing (NLP): NLP techniques are implemented to analyze and process natural language input from users.
+```sh
+./gradlew assembleDebug
+./gradlew test
+```
 
-4. Artificial Intelligence (AI): AI algorithms contribute to the app's ability to evaluate and provide feedback on users' spoken words.
+Reading practice requires microphone permission, a device speech-recognition service, and network access for
+Firebase.
 
-5. Speech-To-Text Libraries: The app integrates Speech-To-Text libraries to convert users' spoken words into text data.
+## Architecture and Integrations
 
-6. Text-To-Speech Libraries: For immediate feedback, the application leverages Text-To-Speech libraries to convert written text into spoken words.
+Activities use Firebase Authentication for accounts and Firebase Realtime Database/Storage for app content.
+`SpeechToStoryActivity` delegates speech recognition and speech output to Android platform services; the
+manifest declares `RECORD_AUDIO` and internet access.
 
-Overall, "Read With Arti" is a comprehensive mobile application that combines the power of NLP, AI, and various libraries to provide an interactive platform for users to improve their speaking and reading skills through engaging exercises and real-time feedback.
+## Roadmap and Known Limitations
 
+- The comparison is a direct word-position comparison, not phonetic scoring or a trained speech/NLP model.
+- Included tests are sample tests and do not cover story or speech workflows.
+- No TODO/FIXME markers were found in the application source.
 
+## Verification Required
 
-[Click for Requirements Analysis Document](https://www.researchgate.net/publication/370769464_Requirements_Analysis_Document_of_Read_With_Arti)
+Firebase schema/rules, available speech-recognition languages, and behavior on target devices need confirmation.
+The following project documents are retained from the original README:
 
-[Click for System Design Document](https://www.researchgate.net/publication/370769480_System_Design_Document_of_Read_With_Arti)
-
-[Click for Bachelor’s Thesis Document](https://www.researchgate.net/publication/370766715_Thesis_of_Read_With_Arti)
+- [Requirements Analysis Document](https://www.researchgate.net/publication/370769464_Requirements_Analysis_Document_of_Read_With_Arti)
+- [System Design Document](https://www.researchgate.net/publication/370769480_System_Design_Document_of_Read_With_Arti)
+- [Bachelor's Thesis](https://www.researchgate.net/publication/370766715_Thesis_of_Read_With_Arti)
